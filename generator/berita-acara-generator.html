@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Generator Berita Acara Kegiatan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
+</head>
+<body>
+  <div class="container mt-4 mb-5">
+    <h2 class="mb-4">Formulir Berita Acara Kegiatan</h2>
+    <button type="button" class="btn btn-secondary mb-3" id="autoFillBtn">Auto Isi Dummy</button>
+    <form id="beritaAcaraForm">
+      <div class="mb-3">
+        <label for="tanggal_pelaksanaan" class="form-label">Tanggal Pelaksanaan</label>
+        <input type="date" class="form-control" id="tanggal_pelaksanaan" name="tanggal_pelaksanaan" value="{today}" required>
+        <div class="form-text">Contoh: 2025-08-05</div>
+      </div>
+      <div class="mb-3">
+        <label for="tempat_pelaksanaan" class="form-label">Tempat Pelaksanaan</label>
+        <input type="text" class="form-control" id="tempat_pelaksanaan" name="tempat_pelaksanaan" placeholder="Contoh: Aula Gedung A" required>
+      </div>
+      <div class="mb-3">
+        <label for="asal_kepanitiaan" class="form-label">Asal Kepanitiaan</label>
+        <input type="text" class="form-control" id="asal_kepanitiaan" name="asal_kepanitiaan" placeholder="Contoh: Panitia Seminar Nasional" required>
+      </div>
+      <div class="mb-3">
+        <label for="nama_kegiatan" class="form-label">Nama Kegiatan</label>
+        <input type="text" class="form-control" id="nama_kegiatan" name="nama_kegiatan" placeholder="Contoh: Seminar Nasional Teknologi" required>
+      </div>
+      <div class="mb-3">
+        <label for="deskripsi_kegiatan" class="form-label">Deskripsi Kegiatan</label>
+        <textarea class="form-control" id="deskripsi_kegiatan" name="deskripsi_kegiatan" rows="2" placeholder="Contoh: Seminar, diskusi panel, presentasi hasil penelitian" required></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="jenis_kegiatan" class="form-label">Jenis Kegiatan</label>
+        <input type="text" class="form-control" id="jenis_kegiatan" name="jenis_kegiatan" placeholder="Contoh: Seminar" required>
+      </div>
+      <div class="mb-3">
+        <label for="tanggal_kegiatan" class="form-label">Tanggal Kegiatan</label>
+        <input type="date" class="form-control" id="tanggal_kegiatan" name="tanggal_kegiatan" value="{today}" required>
+        <div class="form-text">Contoh: 2025-08-05</div>
+      </div>
+      <div class="mb-3">
+        <label for="jumlah_peserta" class="form-label">Jumlah Peserta</label>
+        <input type="number" class="form-control" id="jumlah_peserta" name="jumlah_peserta" placeholder="Contoh: 120" required>
+      </div>
+      <div class="mb-3">
+        <label for="jam_selesai" class="form-label">Jam Selesai</label>
+        <input type="text" class="form-control" id="jam_selesai" name="jam_selesai" placeholder="Contoh: 16.00" required>
+      </div>
+      <div class="mb-3">
+        <label for="tempat" class="form-label">Tempat Surat</label>
+        <input type="text" class="form-control" id="tempat" name="tempat" placeholder="Contoh: Bandung" required>
+      </div>
+      <div class="mb-3">
+        <label for="tanggal_surat" class="form-label">Tanggal Surat</label>
+        <input type="date" class="form-control" id="tanggal_surat" name="tanggal_surat" value="{today}" required>
+        <div class="form-text">Contoh: 2025-08-05</div>
+      </div>
+      <div class="mb-3">
+        <label for="nama_ketua" class="form-label">Nama Ketua</label>
+        <input type="text" class="form-control" id="nama_ketua" name="nama_ketua" placeholder="Contoh: Ahmad Fauzi" required>
+      </div>
+      <div class="mb-3">
+        <label for="nim_ketua" class="form-label">NIM Ketua</label>
+        <input type="text" class="form-control" id="nim_ketua" name="nim_ketua" placeholder="Contoh: 123456789" required>
+      </div>
+      <div class="mb-3">
+        <label for="nama_sekretaris" class="form-label">Nama Sekretaris</label>
+        <input type="text" class="form-control" id="nama_sekretaris" name="nama_sekretaris" placeholder="Contoh: Siti Aminah" required>
+      </div>
+      <div class="mb-3">
+        <label for="nim_sekretaris" class="form-label">NIM Sekretaris</label>
+        <input type="text" class="form-control" id="nim_sekretaris" name="nim_sekretaris" placeholder="Contoh: 987654321" required>
+      </div>
+      <div class="mb-3">
+        <label for="jabatan_koordinator" class="form-label">Jabatan Penanggungjawab</label>
+        <input type="text" class="form-control" id="jabatan_koordinator" name="jabatan_koordinator" placeholder="Contoh: Ketua Fakultas Informatika/Kepala Departemen Syiar" required>
+      </div>
+      <div class="mb-3">
+        <label for="nama_koordinator" class="form-label">Nama Koordinator</label>
+        <input type="text" class="form-control" id="nama_koordinator" name="nama_koordinator" placeholder="Contoh: Budi Santoso" required>
+      </div>
+      <div class="mb-3">
+        <label for="nim_koordinator" class="form-label">NIM Koordinator</label>
+        <input type="text" class="form-control" id="nim_koordinator" name="nim_koordinator" placeholder="Contoh: 1122334455" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Lampiran</label>
+        <div id="lampiranList"></div>
+        <button type="button" class="btn btn-sm btn-success mt-2" id="addLampiranBtn">Tambah Lampiran</button>
+        <div class="form-text">Setiap lampiran terdiri dari judul (key) dan isi/link/gambar (value).</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Buat Berita Acara</button>
+    </form>
+  </div>
+  <script>
+    // --- Script Ringkas ---
+    const today = new Date().toISOString().slice(0, 10);
+    ['tanggal_pelaksanaan','tanggal_kegiatan','tanggal_surat'].forEach(id => {
+      document.getElementById(id).value = today;
+    });
+
+    const hariIndo = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const bulanIndo = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+    function updateHariBulan() {
+      const tgl = document.getElementById('tanggal_pelaksanaan').value;
+      if (tgl) {
+        // No longer sets input values, as fields are removed. Values are derived in JS only.
+      }
+    }
+    document.getElementById('tanggal_pelaksanaan').addEventListener('change', updateHariBulan);
+    updateHariBulan();
+
+    // --- Lampiran Dinamis ---
+    // Membuat input lampiran tanpa file upload
+    function createLampiranInput(key = '', value = '') {
+      const div = document.createElement('div');
+      div.className = 'input-group mb-2';
+      div.innerHTML = `
+        <input type="text" class="form-control lampiran-key" style="max-width:180px;" placeholder="Judul lampiran" value="${key}">
+        <input type="text" class="form-control lampiran-value" placeholder="Isi/link/gambar" value="${value}">
+        <button type="button" class="btn btn-danger btn-sm remove-lampiran">Hapus</button>
+      `;
+      div.querySelector('.remove-lampiran').onclick = function() {
+        div.remove();
+      };
+      return div;
+    }
+    document.getElementById('addLampiranBtn').onclick = function() {
+      document.getElementById('lampiranList').appendChild(createLampiranInput());
+    };
+
+    document.getElementById('autoFillBtn').onclick = function() {
+      // Ambil hari dan bulan dari tanggal pelaksanaan
+      function getNamaHari(dateStr) {
+        const date = new Date(dateStr);
+        return hariIndo[date.getDay()];
+      }
+      function getNamaBulan(dateStr) {
+        const date = new Date(dateStr);
+        return bulanIndo[date.getMonth()];
+      }
+      const tanggalPelaksanaan = today;
+      const dummy = {
+        hari_pelaksanaan: getNamaHari(tanggalPelaksanaan),
+        tanggal_pelaksanaan: tanggalPelaksanaan,
+        nama_bulan: getNamaBulan(tanggalPelaksanaan),
+        tempat_pelaksanaan: 'Masjid Syamsul Ulum',
+        asal_kepanitiaan: 'ILS',
+        nama_kegiatan: 'ILS Day 1',
+        deskripsi_kegiatan: 'Pelatihan kepemimpinan untuk pengurus inti Al-Fath',
+        jenis_kegiatan: 'Pelatihan',
+        tanggal_kegiatan: tanggalPelaksanaan,
+        jumlah_peserta: '120',
+        jam_selesai: '12.00',
+        tempat: 'Bandung',
+        tanggal_surat: today,
+        nama_ketua: 'Umar Jawad',
+        nim_ketua: 'xxxxxxxxx',
+        nama_sekretaris: 'Tio Haidar Hanif',
+        nim_sekretaris: '1302210057',
+        jabatan_koordinator: 'Ketua Umum LDK Al-Fath',
+        nama_koordinator: 'Wafiq Jaisyurrahman',
+        nim_koordinator: '1202213354'
+      };
+      Object.keys(dummy).forEach(function(key) {
+        const el = document.getElementsByName(key)[0];
+        if (el) el.value = dummy[key];
+      });
+      // Dummy lampiran
+      const lampiranList = document.getElementById('lampiranList');
+      lampiranList.innerHTML = '';
+      lampiranList.appendChild(createLampiranInput('Absensi Peserta','https://example.com/lampiran1.pdf'));
+      updateHariBulan();
+    };
+
+    document.getElementById('beritaAcaraForm').onsubmit = function(e) {
+      e.preventDefault();
+      const data = {};
+      Array.from(this.elements).forEach(el => {
+        if (el.name) data[el.name] = el.value;
+      });
+      // Set hari dan bulan pelaksanaan dari tanggal pelaksanaan
+      if (data.tanggal_pelaksanaan) {
+        const date = new Date(data.tanggal_pelaksanaan);
+        data.hari_pelaksanaan = hariIndo[date.getDay()];
+        data.nama_bulan = bulanIndo[date.getMonth()];
+      }
+      // Ambil lampiran key-value saja (tanpa file upload)
+      const lampiranDivs = Array.from(document.querySelectorAll('#lampiranList > .input-group'));
+      data.lampiran = lampiranDivs.map(div => {
+        const key = div.querySelector('.lampiran-key').value;
+        const val = div.querySelector('.lampiran-value').value;
+        return (key.trim() && val.trim()) ? {key, value: [val.trim()]} : null;
+      }).filter(l => l);
+
+      // Format tanggal ke format Indonesia
+      data.tanggal_pelaksanaan = formatTanggalIndo(data.tanggal_pelaksanaan);
+      data.tanggal_kegiatan = formatTanggalIndo(data.tanggal_kegiatan);
+      data.tanggal_surat = formatTanggalIndo(data.tanggal_surat);
+
+      // Render template dan buka di tab baru
+      fetch('../template/berita-acara.html')
+        .then(r => r.text())
+        .then(template => {
+          let html = Mustache.render(template, data);        
+          const win = window.open('', '_blank');
+          win.document.write(html);
+          win.document.close();
+        });
+    /**
+     * Format tanggal ke format Indonesia (contoh: 5 Agustus 2025)
+     * @param {string} tglStr - tanggal dalam format yyyy-mm-dd
+     * @returns {string} - tanggal dalam format Indonesia
+     */
+    function formatTanggalIndo(tglStr) {
+      if (!tglStr) return '';
+      const d = new Date(tglStr);
+      if (isNaN(d)) return tglStr;
+      return d.getDate() + ' ' + bulanIndo[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    };
+  </script>
+</body>
+</html>
